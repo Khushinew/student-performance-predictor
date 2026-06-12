@@ -19,8 +19,11 @@ The project is being developed as part of my Machine Learning learning journey.
 * Load dataset using Pandas
 * Create average score target variable
 * Encode categorical features
+* Perform train/test split
 * Train a Linear Regression model
+* Train a Decision Tree model
 * Generate predictions
+* Evaluate models using Mean Absolute Error (MAE)
 
 ## Technologies Used
 
@@ -37,17 +40,21 @@ Student Performance Dataset containing:
 * Writing Score
 * Student demographic information
 
+## Results
+
+| Model                   | MAE   |
+| ----------------------- | ----- |
+| Linear Regression       | 9.82  |
+| Decision Tree Regressor | 11.50 |
+
+Lower MAE indicates better performance.
+
+For this dataset, Linear Regression performed better than the Decision Tree model.
+
 ## Future Improvements
 
-* Add train/test evaluation
-* Compare multiple ML models
+* Analyze feature importance
+* Experiment with additional models
 * Improve feature engineering
 * Save trained models
 * Build a simple prediction interface
-
-
-// For Linear Regression
-Mean Absolute Error: 9.821693838383878
-
-// For Decision Tree
-Mean Absolute Error: 11.499022334147334
