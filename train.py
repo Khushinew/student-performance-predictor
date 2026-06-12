@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
+from sklearn.tree import DecisionTreeRegressor
 
 # =========================
 # LOAD DATA
@@ -87,16 +88,15 @@ X_train, X_test, y_train, y_test = train_test_split(
 # =========================
 # TRAIN MODEL
 # =========================
+dt_model = DecisionTreeRegressor(random_state=1)
 
-model = LinearRegression()
-
-model.fit(X_train, y_train)
+dt_model.fit(X_train, y_train)
 
 # =========================
 # PREDICT
 # =========================
 
-predictions = model.predict(X_test)
+dt_predictions = dt_model.predict(X_test)
 
 # =========================
 # EVALUATE
@@ -104,17 +104,47 @@ predictions = model.predict(X_test)
 
 mae = mean_absolute_error(
     y_test,
-    predictions
+    dt_predictions
 )
 
-print("Mean Absolute Error:", mae)
+print("Decision Tree MAE:", mae)
 
 # =========================
 # SAMPLE PREDICTIONS
 # =========================
 
-print("\nFirst 5 Predictions:")
-print(predictions[:5])
+for actual, predicted in zip(y_test.head(), dt_predictions[:5]):
+    print(f"Actual: {actual:.2f} | Predicted: {predicted:.2f}")
 
-print("\nActual Values:")
-print(y_test.head().values)
+print("\nDecision Tree Feature Importances:")
+for feature, importance in zip(X.columns, dt_model.feature_importances_):
+    print(f"{feature}: {importance:.4f}")
+
+
+print("----------------")
+print()
+
+
+# For Linear Regression
+
+
+
+print("----------------")
+\
+lr_model = LinearRegression()
+
+lr_model.fit(X_train, y_train)
+
+lr_predictions = lr_model.predict(X_test)
+
+lr_mae = mean_absolute_error(y_test, lr_predictions)
+
+print("Linear Regression MAE:", lr_mae)
+
+for actual, predicted in zip(y_test.head(), lr_predictions[:5]):
+    print(f"Actual: {actual:.2f} | Predicted: {predicted:.2f}")
+
+print("\nFeature Importance:")
+
+for feature, coef in zip(X.columns, lr_model.coef_):
+    print(f"{feature}: {coef:.2f}")

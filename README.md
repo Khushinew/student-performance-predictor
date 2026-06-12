@@ -44,3 +44,10 @@ Student Performance Dataset containing:
 * Improve feature engineering
 * Save trained models
 * Build a simple prediction interface
+
+
+// For Linear Regression
+Mean Absolute Error: 9.821693838383878
+
+// For Decision Tree
+Mean Absolute Error: 11.499022334147334
